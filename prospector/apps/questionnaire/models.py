@@ -350,6 +350,54 @@ class Answers(models.Model):
         blank=True,
         verbose_name="User's input on other vulnerabilities",
     )
+    repair_damp_mould = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Property has damp or mould",
+    )
+    repair_roof = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Property has a leaking or damaged roof",
+    )
+    repair_windows_doors = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Property has broken, rotten or draughty windows or doors",
+    )
+    repair_heating = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Heating or hot water is not working properly",
+    )
+    repair_electrics = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Property has unsafe or outdated electrics",
+    )
+    repair_walls = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Property has cracked walls, damaged render or brickwork",
+    )
+    repair_gutters_drainage = models.BooleanField(
+        null=True,
+        blank=True,
+        verbose_name="Property has blocked or broken gutters, downpipes or drains",
+    )
+    repair_comments = models.CharField(
+        max_length=400,
+        null=True,
+        blank=True,
+        verbose_name="User's input on other repair issues",
+    )
+    damp_mould_severity = models.CharField(
+        max_length=20,
+        choices=enums.DampMouldSeverity.choices,
+        null=True,
+        blank=True,
+        verbose_name="Severity of damp or mould",
+    )
     housing_costs = models.IntegerField(
         blank=True,
         null=True,

@@ -131,6 +131,12 @@ class TestQuestionsRender(TrailTest):
     def test_property_measures_renders(self):
         assert self._get_trail_view("PropertyMeasuresSummary").status_code == 200
 
+    def test_property_condition_renders(self):
+        assert self._get_trail_view("PropertyCondition").status_code == 200
+
+    def test_damp_mould_severity_renders(self):
+        assert self._get_trail_view("DampMouldSeverity").status_code == 200
+
     def test_occupant_name_renders(self):
         assert self._get_trail_view("OccupantName").status_code == 200
 
@@ -180,6 +186,56 @@ class TestDataPosts(TrailTest):
 
         assert response.status_code == 302
         assert self.answers.tenure == submitted_value
+
+
+class TestPropertyCondition(TrailTest):
+    def setUp(self):
+        self.answers = factories.AnswersFactory(
+            respondent_role=enums.RespondentRole.OWNER_OCCUPIER
+        )
+
+    def test_damp_mould_ticked_asks_severity(self):
+        response = self._post_trail_data(
+            "PropertyCondition", {"repair_damp_mould": "on", "repair_roof": "on"}
+        )
+        self.answers.refresh_from_db()
+
+        assert response.status_code == 302
+        assert response.url == reverse("questionnaire:damp-mould-severity")
+        assert self.answers.repair_damp_mould is True
+        assert self.answers.repair_roof is True
+        assert self.answers.repair_heating is False
+
+    def test_no_damp_mould_skips_severity_and_clears_it(self):
+        self.answers.damp_mould_severity = enums.DampMouldSeverity.SEVERE
+        self.answers.save()
+
+        response = self._post_trail_data("PropertyCondition", {"repair_roof": "on"})
+        self.answers.refresh_from_db()
+
+        assert response.status_code == 302
+        assert response.url == reverse("questionnaire:occupants")
+        assert self.answers.repair_damp_mould is False
+        assert self.answers.damp_mould_severity is None
+
+    def test_landlord_goes_to_occupant_name(self):
+        self.answers.respondent_role = enums.RespondentRole.LANDLORD
+        self.answers.save()
+
+        response = self._post_trail_data("PropertyCondition", {})
+
+        assert response.status_code == 302
+        assert response.url == reverse("questionnaire:occupant-name")
+
+    def test_severity_saves(self):
+        response = self._post_trail_data(
+            "DampMouldSeverity", {"field": enums.DampMouldSeverity.MODERATE.value}
+        )
+        self.answers.refresh_from_db()
+
+        assert response.status_code == 302
+        assert response.url == reverse("questionnaire:occupants")
+        assert self.answers.damp_mould_severity == enums.DampMouldSeverity.MODERATE
 
 
 class SpecialCases(TrailTest):

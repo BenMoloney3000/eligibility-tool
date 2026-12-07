@@ -393,13 +393,47 @@ class PropertyMeasuresSummary(abstract_views.Question):
         return context
 
     def get_next(self):
-        if self.answers.respondent_role in [
-            enums.RespondentRole.LANDLORD.value,
-            enums.RespondentRole.OTHER.value,
-        ]:
-            return "OccupantName"
-        else:
-            return "Occupants"
+        return "PropertyCondition"
+
+
+def _first_household_question(answers):
+    """Landlords and third parties are asked who lives there first."""
+    if answers.respondent_role in [
+        enums.RespondentRole.LANDLORD.value,
+        enums.RespondentRole.OTHER.value,
+    ]:
+        return "OccupantName"
+    return "Occupants"
+
+
+class PropertyCondition(abstract_views.Question):
+    title = "State of repair"
+    template_name = "questionnaire/property_condition.html"
+    form_class = questionnaire_forms.PropertyCondition
+    percent_complete = 46
+
+    def pre_save(self):
+        # Don't keep a severity answer if damp/mould is no longer ticked.
+        if not self.answers.repair_damp_mould:
+            self.answers.damp_mould_severity = None
+
+    def get_next(self):
+        if self.answers.repair_damp_mould:
+            return "DampMouldSeverity"
+        return _first_household_question(self.answers)
+
+
+class DampMouldSeverity(abstract_views.SingleQuestion):
+    type_ = abstract_views.QuestionType.Choices
+    title = "Damp and mould"
+    question = "How bad is the damp or mould in the property?"
+    supplementary = "Choose the option that best describes the worst affected area."
+    choices = enums.DampMouldSeverity.choices
+    icon = "house"
+    percent_complete = 47
+
+    def get_next(self):
+        return _first_household_question(self.answers)
 
 
 class OccupantName(abstract_views.Question):
@@ -655,6 +689,17 @@ class AnswersSummary(abstract_views.Question):
             "vulnerable_pregnancy": a.vulnerable_pregnancy,
             "vulnerable_comments": a.vulnerable_comments or None,
             "means_tested_benefits": a.means_tested_benefits,
+            "repair_damp_mould": a.repair_damp_mould,
+            "repair_roof": a.repair_roof,
+            "repair_windows_doors": a.repair_windows_doors,
+            "repair_heating": a.repair_heating,
+            "repair_electrics": a.repair_electrics,
+            "repair_walls": a.repair_walls,
+            "repair_gutters_drainage": a.repair_gutters_drainage,
+            "repair_comments": a.repair_comments or None,
+            "damp_mould_severity": a.get_damp_mould_severity_display()
+            if a.damp_mould_severity
+            else None,
         }
 
         if a.respondent_address_1 or a.respondent_address_2 or a.respondent_address_3:

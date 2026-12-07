@@ -455,6 +455,60 @@ class Vulnerabilities(AnswerFormMixin, forms.ModelForm):
         }
 
 
+class PropertyCondition(AnswerFormMixin, forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.helper = FormHelper()
+        self.helper.form_tag = False
+        self.helper.layout = Layout()
+        for name in self.fields:
+            if name != "repair_comments":
+                self.helper.layout.append(Field(name))
+            else:
+                self.helper.layout.append(
+                    Div(name, css_class="comments-form-container"),
+                )
+
+    class Meta:
+        model = models.Answers
+        fields = [
+            "repair_damp_mould",
+            "repair_roof",
+            "repair_windows_doors",
+            "repair_heating",
+            "repair_electrics",
+            "repair_walls",
+            "repair_gutters_drainage",
+            "repair_comments",
+        ]
+        optional_fields = fields
+        widgets = {
+            "repair_damp_mould": forms.CheckboxInput(),
+            "repair_roof": forms.CheckboxInput(),
+            "repair_windows_doors": forms.CheckboxInput(),
+            "repair_heating": forms.CheckboxInput(),
+            "repair_electrics": forms.CheckboxInput(),
+            "repair_walls": forms.CheckboxInput(),
+            "repair_gutters_drainage": forms.CheckboxInput(),
+            "repair_comments": forms.Textarea(),
+        }
+        labels = {
+            "repair_damp_mould": "Damp or mould",
+            "repair_roof": "Leaking or damaged roof",
+            "repair_windows_doors": "Broken, rotten or draughty windows or doors",
+            "repair_heating": "Heating or hot water not working properly",
+            "repair_electrics": "Unsafe or outdated electrics",
+            "repair_walls": "Cracked walls, damaged render or crumbling brickwork",
+            "repair_gutters_drainage": (
+                "Blocked or broken gutters, downpipes or drains"
+            ),
+            "repair_comments": (
+                "Any other repair problems<br />Enter details in the box below:"
+            ),
+        }
+
+
 class ChildBenefitSummary(AnswerFormMixin, forms.ModelForm):
     confirm_or_amend = forms.ChoiceField(
         choices=[

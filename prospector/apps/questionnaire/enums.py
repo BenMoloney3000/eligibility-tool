@@ -18,6 +18,19 @@ class CouncilTaxBand(models.TextChoices):
     H = "H", "H"
 
 
+class DampMouldSeverity(models.TextChoices):
+    MINOR = "Minor", (
+        "Minor - small patches or condensation that can be wiped away"
+    )
+    MODERATE = "Moderate", (
+        "Moderate - keeps coming back, or affects one or two rooms"
+    )
+    SEVERE = "Severe", (
+        "Severe - affects several rooms, damages walls or belongings, "
+        "or is affecting someone's health"
+    )
+
+
 class EfficiencyBand(models.TextChoices):
     A = "A", "A"
     B = "B", "B"
