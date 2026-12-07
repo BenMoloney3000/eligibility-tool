@@ -198,6 +198,15 @@ def option_value_mapping(
     return default
 
 
+# Option values for the cr51a_repairdampandmouldseverity choice column.
+# Hard-coded so submissions don't depend on optionsets.json being refreshed.
+DAMP_MOULD_SEVERITY_OPTIONS = {
+    enums.DampMouldSeverity.MINOR: 106870000,
+    enums.DampMouldSeverity.MODERATE: 106870001,
+    enums.DampMouldSeverity.SEVERE: 106870002,
+}
+
+
 def map_crm(answers: models.Answers) -> dict:
     STATUSCODE_SUBMITTED = "798360000"
     STATECODE_ACTIVE = "0"
@@ -640,6 +649,18 @@ def map_crm(answers: models.Answers) -> dict:
         "cr51a_vulnerabilitytothecold_youngchildren": answers.vulnerable_children,
         "cr51a_vulnerabilitytothecold_pregnancy": answers.vulnerable_pregnancy,
         "cr51a_vulnerabilitytothecold_immunosuppression": answers.vulnerable_immunosuppression,
+        # State of repair:
+        "cr51a_repairdampandmould": answers.repair_damp_mould,
+        "cr51a_repairdampandmouldseverity": DAMP_MOULD_SEVERITY_OPTIONS.get(
+            answers.damp_mould_severity
+        ),
+        "cr51a_repairleakingordamagedroof": answers.repair_roof,
+        "cr51a_repairbrokenrottenordraughtywindowsdoors": answers.repair_windows_doors,
+        "cr51a_repairheatingorhotwaternotworking": answers.repair_heating,
+        "cr51a_repairunsafeoroutdatedelectrics": answers.repair_electrics,
+        "cr51a_repaircrackedwallsrenderorbrickwork": answers.repair_walls,
+        "cr51a_repairguttersdownpipesordrains": answers.repair_gutters_drainage,
+        "cr51a_repairother": answers.repair_comments,
         "cr51a_nmt4properties": answers.nmt4properties,
         "cr51a_advice_needed_warm": answers.advice_needed_warm,
         "cr51a_advice_needed_bills": answers.advice_needed_bills,

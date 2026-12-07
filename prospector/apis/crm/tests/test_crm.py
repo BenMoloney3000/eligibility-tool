@@ -322,6 +322,33 @@ def test_map_crm(answers):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
+    "severity,expected",
+    [
+        (enums.DampMouldSeverity.MINOR, 106870000),
+        (enums.DampMouldSeverity.MODERATE, 106870001),
+        (enums.DampMouldSeverity.SEVERE, 106870002),
+        (None, None),
+    ],
+)
+def test_map_crm_property_condition(answers, severity, expected):
+    dummy_answers = answers(
+        repair_damp_mould=severity is not None,
+        repair_roof=True,
+        repair_windows_doors=False,
+        repair_comments="Broken fence",
+        damp_mould_severity=severity,
+    )
+    crm_data = crm.map_crm(dummy_answers)
+    assert crm_data["cr51a_repairdampandmould"] is (severity is not None)
+    assert crm_data["cr51a_repairdampandmouldseverity"] == expected
+    assert crm_data["cr51a_repairleakingordamagedroof"] is True
+    assert crm_data["cr51a_repairbrokenrottenordraughtywindowsdoors"] is False
+    assert crm_data["cr51a_repairheatingorhotwaternotworking"] is None
+    assert crm_data["cr51a_repairother"] == "Broken fence"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
     "respondent_role,expected_first,expected_last,expected_email,expected_mobile,expected_phone",
     [
         (enums.RespondentRole.LANDLORD, "Lana", "Lord", "lana@example.com", "07000", "02000"),
