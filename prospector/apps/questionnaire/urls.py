@@ -35,6 +35,16 @@ urlpatterns = [
         views.PropertyMeasuresSummary.as_view(),
         name="property-measures-summary",
     ),
+    path(
+        "property-condition",
+        views.PropertyCondition.as_view(),
+        name="property-condition",
+    ),
+    path(
+        "damp-mould-severity",
+        views.DampMouldSeverity.as_view(),
+        name="damp-mould-severity",
+    ),
     path("occupants", views.Occupants.as_view(), name="occupants"),
     path(
         "means-tested-benefits",

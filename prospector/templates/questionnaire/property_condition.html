@@ -1,0 +1,22 @@
+{% extends "questionnaire/base_question.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Home upgrade eligibility: {{ title }} | Plymouth Energy Community{% endblock %}
+
+{% block question_text %}
+    <h2 class="question-heading">
+        {% include "./includes/icon_house.html" %}
+        State of repair
+    </h2>
+    <p>
+        Does the property have any of the following problems?
+        Tick all that apply, or leave them all blank if none apply.
+    </p>
+{% endblock question_text %}
+
+{% block form_content %}
+
+    {% crispy form %}
+
+{% endblock form_content %}

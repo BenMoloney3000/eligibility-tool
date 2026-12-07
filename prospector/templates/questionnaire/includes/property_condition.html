@@ -1,0 +1,52 @@
+</table>
+<h4>Does the property have any of the following problems?</h4>
+<table>
+    <tr>
+        <td>Damp or mould</td>
+        <td>{{ user_data.repair_damp_mould|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    {% if user_data.repair_damp_mould %}
+        <tr>
+            <td>How bad is the damp or mould?</td>
+            <td>{{ user_data.damp_mould_severity }}</td>
+            <td><a href='{% url "questionnaire:damp-mould-severity" %}'>CHANGE</a></td>
+        </tr>
+    {% endif %}
+    <tr>
+        <td>Leaking or damaged roof</td>
+        <td>{{ user_data.repair_roof|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    <tr>
+        <td>Broken, rotten or draughty windows or doors</td>
+        <td>{{ user_data.repair_windows_doors|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    <tr>
+        <td>Heating or hot water not working properly</td>
+        <td>{{ user_data.repair_heating|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    <tr>
+        <td>Unsafe or outdated electrics</td>
+        <td>{{ user_data.repair_electrics|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    <tr>
+        <td>Cracked walls, damaged render or crumbling brickwork</td>
+        <td>{{ user_data.repair_walls|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    <tr>
+        <td>Blocked or broken gutters, downpipes or drains</td>
+        <td>{{ user_data.repair_gutters_drainage|yesno:"Yes,No"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+    <tr>
+        <td>Any other repair problems</td>
+        <td>{{ user_data.repair_comments|default_if_none:"None"|capfirst }}</td>
+        <td><a href='{% url "questionnaire:property-condition" %}'>CHANGE</a></td>
+    </tr>
+</table>
+<table>

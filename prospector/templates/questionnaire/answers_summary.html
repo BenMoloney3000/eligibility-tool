@@ -104,6 +104,8 @@
             <td><a href='{% url "questionnaire:housing-costs" %}'>CHANGE</a></td>
         </tr>
 
+        {% include "questionnaire/includes/property_condition.html" with user_data=user_data %}
+
         {% include "questionnaire/includes/vulnerabilities.html" with user_data=user_data %}
 
     </table>
